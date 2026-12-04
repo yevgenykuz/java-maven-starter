@@ -1,8 +1,10 @@
 package com.yevgenyk;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.is;
 
+import java.util.Properties;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -11,17 +13,18 @@ import org.junit.jupiter.api.Test;
  * @author Yevgeny Kuznetsov
  * @since 1.0.0, 19 August 2019
  **/
-public class MainTest {
+class MainTest {
 
     @Test
-    public void shouldBeTrue() {
-        Main.main(new String[0]);
-        assertThat("true is not true", true, is(true));
+    void shouldInjectActiveProfileValueIntoProperties() {
+        final Properties properties = Main.loadPropertiesFromFile(Main.PROPERTIES_FILE);
+
+        // The active Maven profile's value replaces ${fromPom.p1} in temp.properties at build time
+        assertThat(properties.getProperty("p1"), endsWith("_profile_is_active"));
     }
 
     @Test
-    public void shouldHaveTempProperty() {
-        assertThat("System property is missing", Main.loadPropertiesFromFile(Main.PROPERTIES_FILE).isEmpty(),
-                is(false));
+    void shouldReturnEmptyPropertiesWhenFileIsMissing() {
+        assertThat(Main.loadPropertiesFromFile("missing.properties").isEmpty(), is(true));
     }
 }

@@ -40,5 +40,5 @@ Here are the current labels:
 * **stale**: Stale issues will be closed automatically
 * **wontfix**: Working as intended, or won't be fixed due to compatibility or other reasons
 
-[1]: https://github.com/yevgenykuz/java-maven-starter/blob/master/CODE_OF_CONDUCT.md
-[2]: https://github.com/yevgenykuz/java-maven-starter/blob/master/README.rst
+[1]: CODE_OF_CONDUCT.md
+[2]: README.rst

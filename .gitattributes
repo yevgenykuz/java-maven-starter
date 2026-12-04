@@ -1,0 +1,3 @@
+# Line endings for the Maven wrapper scripts, whatever the local git settings
+mvnw text eol=lf
+*.cmd text eol=crlf
