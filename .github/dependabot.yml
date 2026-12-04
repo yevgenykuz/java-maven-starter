@@ -4,7 +4,26 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    reviewers:
-      - "yevgenykuz"
     assignees:
       - "yevgenykuz"
+    # One PR per month for all minor and patch updates, major updates still get their own PRs
+    groups:
+      maven-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Checkstyle 13+ needs Java 21 to run, remove this when the project baseline moves to Java 21
+      - dependency-name: "com.puppycrawl.tools:checkstyle"
+        versions: [">=13"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    assignees:
+      - "yevgenykuz"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
